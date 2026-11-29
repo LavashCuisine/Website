@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { createServer } from 'vite';
 
 // Render the same React components as the browser; menu and hours have one source.
-const server = await createServer({ server: { middlewareMode: true }, appType: 'custom' });
+const server = await createServer({ mode: 'production', server: { middlewareMode: true }, appType: 'custom' });
 try {
   const { render, pages, restaurantData, menuData } = await server.ssrLoadModule('/src/entry-server.tsx');
   const template = await readFile(resolve('dist/index.html'), 'utf8');
