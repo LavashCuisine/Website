@@ -1,3 +1,4 @@
+import { analyticsLink } from '../analytics/ga4';
 import { useEffect, useRef, useState } from 'react';
 import { MapPin, Clock, Instagram, ArrowUpRight } from 'lucide-react';
 import { SCHEDULE, formatTime } from '../hooks/useStoreHours';
@@ -24,7 +25,7 @@ export default function VisitUs({ standalone = false }: { standalone?: boolean }
               <div className="space-y-4">
                 <h3 className="font-display text-3xl uppercase text-white flex items-center gap-3"><MapPin aria-hidden="true" className="text-primary shrink-0" /> Our location</h3>
                 <address className="not-italic text-text-smoke text-lg">{ADDRESS}</address>
-                <a href="tel:+17344951115" className={linkClass}>(734) 495-1115</a>
+                <a href="tel:+17344951115" {...analyticsLink('location_call')} className={linkClass}>(734) 495-1115</a>
                 <div><a href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-primary text-white font-bold px-6 py-3 rounded-lg hover:bg-red-700 transition-colors">Get directions <ArrowUpRight aria-hidden="true" className="w-4 h-4" /></a></div>
               </div>
               <div className="space-y-4 border-t border-border-hard pt-8">

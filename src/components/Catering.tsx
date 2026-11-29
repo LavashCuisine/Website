@@ -1,3 +1,4 @@
+import { analyticsLink } from '../analytics/ga4';
 import React from 'react';
 import OptimizedImage from './OptimizedImage';
 import { ArrowRight, Phone, ExternalLink, UtensilsCrossed, Users, Truck, Flame, PartyPopper, Briefcase, GraduationCap, Trophy } from 'lucide-react';
@@ -66,14 +67,14 @@ export default function Catering() {
           </p>
           <div className="mt-8 flex flex-col sm:flex-row items-center gap-4">
             <a
-              href={EZCATER_URL}
+              href={EZCATER_URL} {...analyticsLink('catering_primary')}
               className="flex items-center gap-3 bg-primary hover:bg-red-700 text-white font-display text-xl md:text-2xl px-6 py-4 md:px-10 md:py-5 uppercase tracking-wider transition-all transform hover:scale-105 shadow-[0_0_40px_-10px_rgba(217,37,37,0.6)]"
             >
               Order on ezCater
               <ExternalLink className="w-6 h-6" />
             </a>
             <a
-              href={PHONE_NUMBER}
+              href={PHONE_NUMBER} {...analyticsLink('catering_primary_call')}
               className="flex items-center gap-3 border-2 border-white/30 hover:border-white text-white font-display text-xl md:text-2xl px-6 py-4 md:px-10 md:py-5 uppercase tracking-wider transition-all hover:bg-white/5"
             >
               Call for Catering
@@ -151,7 +152,7 @@ export default function Catering() {
           <h3 className="font-display text-2xl">Is Lavash catering halal?</h3>
           <p className="text-text-smoke">Yes. Lavash Lebanese Cuisine is 100% halal. Our catering menu includes shawarma, trays, skewers, sandwiches, and sides.</p>
           <h3 className="font-display text-2xl">Where can I see catering prices and place an order?</h3>
-          <p className="text-text-smoke">Browse our <a href={EZCATER_URL} className="text-white underline">catering menu and current prices on ezCater</a>. For a custom menu or questions about your event, call <a href={PHONE_NUMBER} className="text-white underline">(734) 495-1115</a>.</p>
+          <p className="text-text-smoke">Browse our <a href={EZCATER_URL} {...analyticsLink('catering_faq')} className="text-white underline">catering menu and current prices on ezCater</a>. For a custom menu or questions about your event, call <a href={PHONE_NUMBER} {...analyticsLink('catering_faq_call')} className="text-white underline">(734) 495-1115</a>.</p>
           <h3 className="font-display text-2xl">How much food should I order?</h3>
           <p className="text-text-smoke">Portions depend on your menu and group size. Check the item details on ezCater, or call us with your guest count to discuss trays, portions, and options.</p>
           <h3 className="font-display text-2xl">How far ahead should I order? Is there a minimum?</h3>
@@ -174,14 +175,14 @@ export default function Catering() {
           </p>
           <div className="mt-6 flex flex-col sm:flex-row items-center gap-4">
             <a
-              href={EZCATER_URL}
+              href={EZCATER_URL} {...analyticsLink('catering_secondary')}
               className="flex items-center gap-3 bg-white text-primary hover:bg-black hover:text-white font-display text-xl md:text-2xl px-6 py-4 md:px-10 md:py-5 uppercase tracking-wider transition-all transform hover:scale-105"
             >
               Order on ezCater
               <ExternalLink className="w-6 h-6" />
             </a>
             <a
-              href={PHONE_NUMBER}
+              href={PHONE_NUMBER} {...analyticsLink('catering_secondary_call')}
               className="flex items-center gap-3 border-2 border-white/50 hover:border-white text-white font-display text-xl md:text-2xl px-6 py-4 md:px-10 md:py-5 uppercase tracking-wider transition-all hover:bg-white/10"
             >
               Call for Catering

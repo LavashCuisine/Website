@@ -1,4 +1,5 @@
 import { INSTAGRAM_URL } from '../business';
+import AnalyticsChoices from './AnalyticsChoices';
 
 export default function SiteFooter() {
   return (
@@ -15,6 +16,7 @@ export default function SiteFooter() {
             <a href="/terms" className="text-white underline underline-offset-4">Website Terms</a>
           </nav>
         </div>
+        <AnalyticsChoices />
       </div>
     </footer>
   );

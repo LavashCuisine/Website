@@ -1,3 +1,4 @@
+import { analyticsLink } from '../analytics/ga4';
 import React from 'react';
 import { ArrowRight, Star } from 'lucide-react';
 import useStoreHours from '../hooks/useStoreHours';
@@ -35,7 +36,7 @@ export default function Home() {
           </p>
           <div className="mt-4 md:mt-8 group">
             <a
-              href="https://order.toasttab.com/online/lavash-lebanese-cuisine-46042-michigan-ave"
+              href="https://order.toasttab.com/online/lavash-lebanese-cuisine-46042-michigan-ave" {...analyticsLink('home_hero')}
               target="_blank"
               rel="noopener noreferrer"
               className="relative overflow-hidden bg-primary text-white font-display text-2xl md:text-4xl px-8 py-4 md:px-12 md:py-6 uppercase tracking-wider hover:bg-white hover:text-primary transition-all duration-300 transform group-hover:scale-105 shadow-[0_0_40px_-10px_rgba(217,37,37,0.6)] inline-block"
@@ -108,7 +109,7 @@ export default function Home() {
                   <h3 className="font-display text-4xl md:text-5xl uppercase text-white mb-2 group-hover:text-primary transition-colors">Feeding the Crew?</h3>
                   <p className="font-sub text-white/90 text-lg uppercase tracking-wider">Get the Lavash Tray • 5 Sandwiches • Feeds 4-5 People</p>
                 </div>
-                <a href="tel:+17344951115" className="bg-primary text-white hover:bg-white hover:text-primary font-display text-xl px-8 py-4 uppercase tracking-wider transition-colors min-w-fit text-center border-2 border-primary mt-auto md:mt-0">
+                <a href="tel:+17344951115" {...analyticsLink('home_call')} className="bg-primary text-white hover:bg-white hover:text-primary font-display text-xl px-8 py-4 uppercase tracking-wider transition-colors min-w-fit text-center border-2 border-primary mt-auto md:mt-0">
                   Call to Order
                 </a>
               </div>
@@ -138,7 +139,7 @@ export default function Home() {
                     <h3 className="font-display text-2xl uppercase text-white leading-none">Spicy Chicken<br/>Manoushi</h3>
                   </div>
                   <a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="inline-block text-sm text-text-smoke hover:text-white underline underline-offset-4 mb-4">Read our Google reviews</a>
-                  <a href="https://order.toasttab.com/online/lavash-lebanese-cuisine-46042-michigan-ave" target="_blank" rel="noopener noreferrer" className="w-full border border-border-hard text-white font-bold py-3 uppercase text-sm hover:bg-white hover:text-black transition-colors flex items-center justify-center gap-2">
+                  <a href="https://order.toasttab.com/online/lavash-lebanese-cuisine-46042-michigan-ave" {...analyticsLink('home_featured')} target="_blank" rel="noopener noreferrer" className="w-full border border-border-hard text-white font-bold py-3 uppercase text-sm hover:bg-white hover:text-black transition-colors flex items-center justify-center gap-2">
                     Order Now <ArrowRight className="w-4 h-4" />
                   </a>
                 </div>
@@ -152,7 +153,7 @@ export default function Home() {
                   <div className="flex justify-between items-start mb-2">
                     <h3 className="font-display text-2xl uppercase text-white leading-none">Hommous</h3>
                   </div>
-                  <a href="https://order.toasttab.com/online/lavash-lebanese-cuisine-46042-michigan-ave" target="_blank" rel="noopener noreferrer" className="w-full border border-border-hard text-white font-bold py-3 uppercase text-sm hover:bg-white hover:text-black transition-colors flex items-center justify-center gap-2">
+                  <a href="https://order.toasttab.com/online/lavash-lebanese-cuisine-46042-michigan-ave" {...analyticsLink('home_featured')} target="_blank" rel="noopener noreferrer" className="w-full border border-border-hard text-white font-bold py-3 uppercase text-sm hover:bg-white hover:text-black transition-colors flex items-center justify-center gap-2">
                     Order Now <ArrowRight className="w-4 h-4" />
                   </a>
                 </div>
@@ -171,13 +172,13 @@ export default function Home() {
           <h3 className="font-display text-2xl">Is Lavash Lebanese Cuisine halal?</h3>
           <p className="text-text-smoke">Yes. Lavash Lebanese Cuisine is a 100% halal restaurant in Canton, Michigan.</p>
           <h3 className="font-display text-2xl">How do I order pickup or delivery?</h3>
-          <p className="text-text-smoke">Browse our <a href="/menu" className="text-white underline">Lebanese menu</a>, then <a href="https://order.toasttab.com/online/lavash-lebanese-cuisine-46042-michigan-ave" target="_blank" rel="noopener noreferrer" className="text-white underline">order through Toast</a> for current prices and available pickup or delivery options.</p>
+          <p className="text-text-smoke">Browse our <a href="/menu" className="text-white underline">Lebanese menu</a>, then <a href="https://order.toasttab.com/online/lavash-lebanese-cuisine-46042-michigan-ave" {...analyticsLink('home_order_faq')} target="_blank" rel="noopener noreferrer" className="text-white underline">order through Toast</a> for current prices and available pickup or delivery options.</p>
           <h3 className="font-display text-2xl">Does Lavash offer catering?</h3>
-          <p className="text-text-smoke">Yes. We offer halal Lebanese catering for office lunches, family gatherings, and events. Visit our <a href="/catering" className="text-white underline">catering page</a> to order on ezCater, or call <a href="tel:+17344951115" className="text-white underline">(734) 495-1115</a> to discuss your group.</p>
+          <p className="text-text-smoke">Yes. We offer halal Lebanese catering for office lunches, family gatherings, and events. Visit our <a href="/catering" className="text-white underline">catering page</a> to order on ezCater, or call <a href="tel:+17344951115" {...analyticsLink('home_catering_faq')} className="text-white underline">(734) 495-1115</a> to discuss your group.</p>
           <h3 className="font-display text-2xl">Where is Lavash, and when is it open?</h3>
           <p className="text-text-smoke">Find us at 46042 Michigan Ave, Canton, MI 48188. We close at 9 PM every day; opening times vary by day. See our <a href="/location" className="text-white underline">weekly hours and directions</a> before your visit.</p>
           <h3 className="font-display text-2xl">Where can I check ingredients or dietary requirements?</h3>
-          <p className="text-text-smoke">Browse the <a href="/menu" className="text-white underline">menu descriptions</a> and call <a href="tel:+17344951115" className="text-white underline">(734) 495-1115</a> to discuss ingredients, allergies, or dietary requirements before ordering.</p>
+          <p className="text-text-smoke">Browse the <a href="/menu" className="text-white underline">menu descriptions</a> and call <a href="tel:+17344951115" {...analyticsLink('home_dietary_call')} className="text-white underline">(734) 495-1115</a> to discuss ingredients, allergies, or dietary requirements before ordering.</p>
         </div>
       </section>
       <GoogleReviews />

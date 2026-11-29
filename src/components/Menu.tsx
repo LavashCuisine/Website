@@ -1,3 +1,4 @@
+import { analyticsLink } from '../analytics/ga4';
 import React, { useState, useEffect } from 'react';
 import { ArrowRight, Clock } from 'lucide-react';
 import useStoreHours from '../hooks/useStoreHours';
@@ -228,7 +229,7 @@ export default function Menu() {
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 justify-between bg-surface-dark border border-border-hard rounded-lg p-5">
             <p className="text-white font-sub text-lg uppercase tracking-wide">View full menu & order online</p>
             <a
-              href={ORDER_URL}
+              href={ORDER_URL} {...analyticsLink('menu_hero')}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 bg-primary hover:bg-red-600 text-white px-6 py-3 rounded-lg font-bold uppercase tracking-wide text-sm transition-colors shrink-0"
@@ -285,7 +286,7 @@ export default function Menu() {
                               <span key={tag} className="text-xs border border-border-hard text-text-smoke px-1.5 py-0.5 rounded">{tag}</span>
                             ))}
                           </div>
-                          <a href={ORDER_URL} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center w-11 h-11 rounded-lg bg-[#27272A] hover:bg-primary text-white transition-colors group/btn">
+                          <a href={ORDER_URL} {...analyticsLink('menu_item')} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center w-11 h-11 rounded-lg bg-[#27272A] hover:bg-primary text-white transition-colors group/btn">
                             <ArrowRight className="w-5 h-5 group-hover/btn:scale-110 transition-transform" />
                           </a>
                         </div>
@@ -320,7 +321,7 @@ export default function Menu() {
           <div className="flex flex-col items-center gap-4 py-8 border-t border-border-hard">
             <p className="text-text-smoke text-center text-lg">Ready to order? View our full menu with pricing on Toast.</p>
             <a
-              href={ORDER_URL}
+              href={ORDER_URL} {...analyticsLink('menu_order')}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-3 bg-primary hover:bg-red-600 text-white px-10 py-4 rounded-lg font-display text-2xl uppercase tracking-wide transition-colors"
