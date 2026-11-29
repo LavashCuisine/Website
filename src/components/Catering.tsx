@@ -1,5 +1,4 @@
 import React from 'react';
-import { INSTAGRAM_URL } from '../business';
 import OptimizedImage from './OptimizedImage';
 import { ArrowRight, Phone, ExternalLink, UtensilsCrossed, Users, Truck, Flame, PartyPopper, Briefcase, GraduationCap, Trophy } from 'lucide-react';
 
@@ -192,20 +191,7 @@ export default function Catering() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-border-hard bg-background-dark pt-16 pb-8">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="font-display text-[12vw] leading-none text-white/5 uppercase select-none pointer-events-none">Lavash</h2>
-          <div className="flex flex-col md:flex-row justify-between items-center mt-8 pt-8 border-t border-border-hard text-text-smoke text-sm uppercase tracking-wider">
-            <p>&copy; {new Date().getFullYear()} Lavash Lebanese Cuisine. All rights reserved.</p>
-            <div className="flex gap-6 mt-4 md:mt-0">
-              <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">Instagram</a>
-              <a href="https://www.tiktok.com/@lavashlebanesecuisine" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">TikTok</a>
-              <a href="/location" className="hover:text-primary transition-colors">Location &amp; Hours</a>
-            </div>
-          </div>
-        </div>
-      </footer>
+
     </div>
   );
 }

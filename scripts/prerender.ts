@@ -28,7 +28,7 @@ try {
     <meta name="twitter:title" content="${escape(page.title)}" />
     <meta name="twitter:description" content="${escape(page.description)}" />
     <meta name="twitter:image" content="https://lavashmi.com/new_lavash_tray.png" />
-    ${page.path === '/404' ? '<meta name="robots" content="noindex" />' : ''}
+    ${page.noindex ? '<meta name="robots" content="noindex" />' : ''}
     <script type="application/ld+json">${JSON.stringify(graph).replaceAll('<', '\\u003c')}</script>`;
     const html = template.replace(/<title>.*?<\/title>/, `<title>${escape(page.title)}</title>`)
       .replace('</head>', `${meta}\n</head>`)
@@ -38,7 +38,7 @@ try {
     await writeFile(target, html);
     console.log(`Prerendered ${page.path}`);
   }
-  await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.filter((page: { path: string }) => page.path !== '/404').map((page: { path: string }) => `\n  <url><loc>https://lavashmi.com${page.path}</loc></url>`).join('')}\n</urlset>\n`);
+  await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.filter((page: { path: string; noindex?: boolean }) => !page.noindex).map((page: { path: string }) => `\n  <url><loc>https://lavashmi.com${page.path}</loc></url>`).join('')}\n</urlset>\n`);
 } finally {
   await server.close();
 }

@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { MapPin, Clock, Instagram, ArrowUpRight } from 'lucide-react';
 import { SCHEDULE, formatTime } from '../hooks/useStoreHours';
 import { ADDRESS, DIRECTIONS_URL, INSTAGRAM_URL } from '../business';
@@ -6,6 +7,11 @@ const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 
 const linkClass = 'inline-flex items-center gap-2 text-white font-bold underline decoration-primary underline-offset-4 hover:text-primary transition-colors';
 
 export default function VisitUs({ standalone = false }: { standalone?: boolean }) {
+  const [mapLoaded, setMapLoaded] = useState(false);
+  const mapRef = useRef<HTMLIFrameElement>(null);
+  useEffect(() => {
+    if (mapLoaded) mapRef.current?.focus();
+  }, [mapLoaded]);
   const Heading = standalone ? 'h1' : 'h2';
   return (
     <>
@@ -30,7 +36,17 @@ export default function VisitUs({ standalone = false }: { standalone?: boolean }
                 })}</dl>
               </div>
             </div>
-            <iframe title="Lavash Lebanese Cuisine location on Google Maps" src={'https://maps.google.com/maps?q=' + encodeURIComponent('Lavash Lebanese Cuisine ' + ADDRESS) + '&output=embed'} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="w-full h-96 lg:h-full lg:min-h-[560px] border-0" />
+            {mapLoaded ? (
+              <iframe ref={mapRef} tabIndex={0} title="Lavash Lebanese Cuisine location on Google Maps" src={'https://maps.google.com/maps?q=' + encodeURIComponent('Lavash Lebanese Cuisine ' + ADDRESS) + '&output=embed'} loading="lazy" referrerPolicy="no-referrer" className="w-full h-96 lg:h-full lg:min-h-[560px] border-0" />
+            ) : (
+              <div className="w-full min-h-96 h-auto lg:h-full lg:min-h-[560px] flex flex-col items-center justify-center gap-5 p-8 text-center border-t lg:border-t-0 lg:border-l border-border-hard">
+                <MapPin aria-hidden="true" className="w-10 h-10 text-brand-green" />
+                <p className="font-display text-3xl uppercase text-white">Find Lavash in Canton</p>
+                <p className="text-text-smoke max-w-sm">Load the interactive map to connect to Google Maps, or use the directions link.</p>
+                <button type="button" onClick={() => setMapLoaded(true)} className="inline-flex items-center justify-center gap-2 bg-primary text-white font-bold px-6 py-3 rounded-lg hover:bg-red-700 transition-colors min-h-11">Load Google Map</button>
+                <p className="text-sm text-text-smoke max-w-sm">Google’s <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-white underline underline-offset-4">privacy policy</a> applies when the map loads. See our <a href="/privacy" className="text-white underline underline-offset-4">Privacy Policy</a>.</p>
+              </div>
+            )}
           </div>
         </div>
       </section>
