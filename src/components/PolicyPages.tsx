@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { ADDRESS } from '../business';
+import { hasAnalyticsNotice } from '../analytics/site-config';
 import { LEGAL_DRAFT, LEGAL_REVIEW_DATE } from '../legal';
 
 const linkClass = 'text-white underline underline-offset-4 decoration-brand-green hover:decoration-white break-words';
@@ -48,7 +49,15 @@ export function PrivacyPolicy() {
         <p>The website’s fonts are served from our own hosting. Our Google review excerpts are displayed from content stored with the website, rather than a live review widget.</p>
       </PolicySection>
       <PolicySection id="cookies" title="4. Cookies and tracking">
-        <p>The website application does not currently set its own cookies or use browser local storage. It does not include a Lavash-installed visitor analytics tracker, advertising pixel, or session replay tool. Technical request and security processing by our hosting provider is separate from visitor analytics.</p>
+        {hasAnalyticsNotice ? (
+          <>
+            <p>If you allow Google Analytics, we use it to understand how visitors find and use lavashmi.com and which links they choose to order food, request catering, or call the restaurant. Clicks measure interest only. The site records the page visited, the referring site when recognized, and fixed labels identifying the type and placement of selected links and the ordering service where applicable. The site strips query strings and fragments from the page and referral information.</p>
+            <p>Google may process technical information from your browser and use cookies to recognize browsers and sessions. Our Google Analytics property uses a two-month setting for user-level and event-level data. Standard aggregate reports are outside that setting. See <a href="https://policies.google.com/privacy" className={linkClass}>Google’s Privacy Policy</a> and <a href="https://support.google.com/analytics/answer/7667196" className={linkClass}>Google Analytics data retention</a>.</p>
+            <p>Choose Analytics preferences in the footer to allow or decline analytics at any time. The site saves your choice in your browser when storage is available. Declining stops future analytics collection from this site in that browser. You can remove existing analytics cookies through your browser settings.</p>
+          </>
+        ) : (
+          <p>The website application does not currently set its own cookies or use browser local storage. It has no active Lavash visitor analytics, advertising pixel, or session replay tool. Our hosting provider processes technical requests and security events to operate the site.</p>
+        )}
         <p>Hosting or security services may use necessary technologies to operate and protect the site. Google Maps may use its own technologies after you load the map. Linked ordering and social services can use cookies and tracking under their own policies when you visit them.</p>
         <p>You can manage cookies through your browser and choose whether to load the map. Browser “Do Not Track” signals do not change this website’s features or automatically control third-party services you visit.</p>
       </PolicySection>
@@ -57,7 +66,7 @@ export function PrivacyPolicy() {
         <p>This website does not use visitor information for Lavash’s own cross-site behavioral advertising. Third-party platforms describe their separate practices in the policies linked above.</p>
       </PolicySection>
       <PolicySection id="retention" title="6. Retention and security">
-        <p>Retention depends on the information, why it is needed, and applicable legal, tax, accounting, and order-related requirements. Provider records are also subject to the relevant service’s practices. You can contact us to ask about records relating to your interaction with Lavash.</p>
+        <p>We keep customer order records in Toast and ezCater, without a separate customer record system. Retention depends on the information, why it is needed, and applicable legal, tax, accounting, and order-related requirements. Each ordering provider has its own retention practices. You can contact us to ask about records relating to your interaction with Lavash.</p>
         <p>This website uses HTTPS to protect information in transit. Internet services cannot be guaranteed free of security risks. Please do not include passwords or full payment card numbers in a privacy request.</p>
       </PolicySection>
       <PolicySection id="choices" title="7. Questions and privacy requests">
@@ -71,7 +80,7 @@ export function PrivacyPolicy() {
         <p>We will update this notice when our website features or information practices change and revise the date above. Material changes will be communicated as required by applicable law.</p>
       </PolicySection>
       <PolicySection id="contact" title="10. Contact Lavash">
-        <p>For a privacy question or request, call us or write to the restaurant and identify your request as a privacy matter.</p>
+        <p>The restaurant manager handles privacy requests. For a privacy question or request, call the restaurant and ask for the manager, or write to the restaurant and mark your letter for the manager’s attention.</p>
         <ContactDetails />
       </PolicySection>
     </PolicyLayout>
@@ -96,7 +105,7 @@ export function WebsiteTerms() {
         <p>Please contact Lavash before commercially reusing its branding or original website content. Third-party material remains subject to the rights of its respective owners.</p>
       </PolicySection>
       <PolicySection id="external" title="5. External services and privacy">
-        <p>Ordering, delivery, maps, social platforms, and other linked services operate under their own terms and privacy practices. Review their information before using them. Our <a href="/privacy" className={linkClass}>Privacy Policy</a> describes this website’s information practices.</p>
+        <p>Ordering, delivery, maps, social platforms, and other linked services operate under their own terms and privacy practices. Review their information before using them. Our <a href="/privacy" className={linkClass}>Privacy Policy</a> explains this website’s information practices and how to direct a privacy request to the restaurant manager.</p>
       </PolicySection>
       <PolicySection id="rights" title="6. Your rights and updates">
         <p>Nothing in these terms removes any rights or remedies that applicable law does not allow to be waived. We may update these website terms and revise the date above. Order-specific questions should be addressed using the terms and details applicable to that order.</p>

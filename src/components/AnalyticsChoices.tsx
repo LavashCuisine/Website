@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { LEGAL_DRAFT } from '../legal';
+import { siteAnalyticsId } from '../analytics/site-config';
 import {
-  ANALYTICS_CHOICE_KEY, createAnalytics, measurementIdFor, readAnalyticsChoice, saveAnalyticsChoice,
+  ANALYTICS_CHOICE_KEY, createAnalytics, readAnalyticsChoice, saveAnalyticsChoice,
   type AnalyticsChoice,
 } from '../analytics/ga4';
 
@@ -13,11 +13,7 @@ export default function AnalyticsChoices() {
   const runtime = useRef<ReturnType<typeof createAnalytics> | null>(null);
 
   useEffect(() => {
-    const id = measurementIdFor(
-      !LEGAL_DRAFT && import.meta.env.VITE_GA4_ENABLED === 'true',
-      import.meta.env.VITE_GA4_MEASUREMENT_ID,
-      window.location.origin,
-    );
+    const id = siteAnalyticsId(window.location.origin);
     if (!id) return;
 
     const analytics = runtime.current ??= createAnalytics(window, id);
