@@ -67,7 +67,7 @@ export default function AnalyticsChoices() {
       {saveFailed && <p role="status" className="mt-2">Your browser could not save your choice. It applies on this page.</p>}
       <section id="analytics-choices" aria-label="Analytics preferences" hidden={!visible}
         className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-lg rounded-lg border border-border-hard bg-background-dark p-4 text-left text-white shadow-xl">
-        <p>Can we use Google Analytics to help improve our website?</p>
+        <p>Can Lavash use optional analytics to improve this website?</p>
         <div className="mt-3 flex flex-wrap gap-3">
           <button type="button" onClick={() => choose('1')} className="rounded border border-white px-3 py-2">Allow analytics</button>
           <button type="button" onClick={() => choose('0')} className="rounded border border-white px-3 py-2">Decline analytics</button>
