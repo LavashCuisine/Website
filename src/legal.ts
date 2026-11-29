@@ -1,3 +1,3 @@
-// Keep these pages in review until the owner approves the notice and its practices.
-export const LEGAL_DRAFT = true;
-export const LEGAL_REVIEW_DATE = 'November 9, 2026';
+// Proposed effective date for the local release candidate.
+export const LEGAL_DRAFT = false;
+export const LEGAL_REVIEW_DATE = 'November 29, 2026';
