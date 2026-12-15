@@ -1,4 +1,5 @@
 import { analyticsLink } from '../analytics/ga4';
+import { TOAST_URL } from '../business';
 import { useEffect, useState } from 'react';
 import { Menu as MenuIcon, X } from 'lucide-react';
 import OptimizedImage from './OptimizedImage';
@@ -6,7 +7,6 @@ import OptimizedImage from './OptimizedImage';
 interface NavbarProps {
   currentView: string;
 }
-const ORDER_URL = 'https://order.toasttab.com/online/lavash-lebanese-cuisine-46042-michigan-ave';
 
 export default function Navbar({ currentView }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -28,9 +28,12 @@ export default function Navbar({ currentView }: NavbarProps) {
           <a href="/location" className={navClass}>Visit Us</a>
           <a href="/catering" aria-current={currentView === 'catering' ? 'page' : undefined} className={navClass}>Catering</a>
         </div>
-        <div className="flex items-center gap-2">
-          <a href={ORDER_URL} {...analyticsLink('nav_order')} target="_blank" rel="noopener noreferrer" className="min-h-11 flex items-center justify-center rounded-lg bg-primary hover:bg-red-700 text-white px-4 md:px-6 text-sm font-bold uppercase tracking-wide focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Order Now</a>
-          <button className="md:hidden text-white w-11 h-11 flex items-center justify-center rounded-lg border border-border-hard" onClick={() => setMobileOpen(open => !open)} aria-expanded={mobileOpen} aria-controls="mobile-navigation" aria-label={mobileOpen ? 'Close menu' : 'Open menu'}>
+        <div className="flex items-center gap-2 min-w-0">
+          <a href={TOAST_URL} {...analyticsLink('nav_order')} target="_blank" rel="noopener noreferrer"
+            className={`min-h-11 flex items-center justify-center rounded-lg bg-primary hover:bg-red-700 text-white text-center text-balance font-bold uppercase tracking-wide focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${currentView === 'catering' ? 'px-2 py-1 font-sub text-sm leading-tight md:px-4 md:text-base' : 'px-4 md:px-6 text-sm'}`}>
+            {currentView === 'catering' ? 'Restaurant orders on Toast' : 'Order Now'}
+          </a>
+          <button className="md:hidden shrink-0 text-white w-11 h-11 flex items-center justify-center rounded-lg border border-border-hard" onClick={() => setMobileOpen(open => !open)} aria-expanded={mobileOpen} aria-controls="mobile-navigation" aria-label={mobileOpen ? 'Close menu' : 'Open menu'}>
             {mobileOpen ? <X aria-hidden="true" className="w-6 h-6" /> : <MenuIcon aria-hidden="true" className="w-6 h-6" />}
           </button>
         </div>

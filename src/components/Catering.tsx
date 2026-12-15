@@ -1,4 +1,5 @@
 import { analyticsLink } from '../analytics/ga4';
+import { ADDRESS } from '../business';
 import React from 'react';
 import OptimizedImage from './OptimizedImage';
 import { ArrowRight, Phone, ExternalLink, UtensilsCrossed, Users, Truck, Flame, PartyPopper, Briefcase, GraduationCap, Trophy } from 'lucide-react';
@@ -46,7 +47,7 @@ const useCases = [
 
 export default function Catering() {
   return (
-    <div className="w-full">
+    <main className="w-full">
       {/* Hero */}
       <header className="relative w-full min-h-[480px] md:min-h-[70vh] flex items-center justify-center overflow-hidden border-b border-border-hard">
         <div className="absolute inset-0 z-0">
@@ -55,30 +56,30 @@ export default function Catering() {
           <OptimizedImage src="/new_lavash_tray.png" alt="" loading="eager" fetchPriority="high" sizes="100vw" className="w-full h-full object-cover object-center" />
         </div>
         <div className="relative z-20 container mx-auto px-4 text-center flex flex-col items-center gap-5 md:gap-6 py-12 md:py-20">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-brand-green/20 border border-brand-green/50 text-brand-green text-xs font-bold uppercase tracking-widest">
-            <UtensilsCrossed className="w-3 h-3" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-background-dark/90 border border-brand-green/50 text-green-400 text-xs font-bold uppercase tracking-widest">
+            <UtensilsCrossed aria-hidden="true" className="w-3 h-3" />
             Feed the Crew
           </div>
-          <h1 className="font-display text-[clamp(2.75rem,10vw,5.5rem)] lg:text-[104px] leading-[0.95] uppercase text-white max-w-5xl">
-            Halal Lebanese{' '}<br className="hidden sm:block" />catering in Canton
+          <h1 className="font-display text-[clamp(2.75rem,9vw,6.5rem)] leading-none uppercase text-white text-balance max-w-5xl">
+            Lebanese catering{' '}<br className="hidden sm:block" />in Canton, Michigan
           </h1>
-          <p className="font-sub text-lg md:text-2xl text-text-smoke uppercase tracking-widest max-w-2xl mt-2">
-            Shawarma, trays, and Lebanese favorites for office lunches, family gatherings, and events in Canton, MI. Order on ezCater or call Lavash.
+          <p className="text-base md:text-lg text-white text-pretty max-w-2xl mt-2">
+            Plan an office lunch or family gathering with shared trays, sandwiches and sides. Call Lavash to discuss portions for your group, or browse the catering menu on ezCater.
           </p>
-          <div className="mt-8 flex flex-col sm:flex-row items-center gap-4">
+          <div className="mt-3 flex flex-col md:flex-row items-stretch justify-center gap-4 max-w-full">
             <a
               href={EZCATER_URL} {...analyticsLink('catering_primary')}
-              className="flex items-center gap-3 bg-primary hover:bg-red-700 text-white font-display text-xl md:text-2xl px-6 py-4 md:px-10 md:py-5 uppercase tracking-wider transition-all transform hover:scale-105 shadow-[0_0_40px_-10px_rgba(217,37,37,0.6)]"
+              className="flex items-center justify-center gap-2 bg-primary hover:bg-red-700 text-white font-display text-lg sm:text-xl lg:text-2xl px-3 sm:px-5 py-4 md:py-5 uppercase tracking-wide transition-all hover:scale-105 shadow-[0_0_40px_-10px_rgba(217,37,37,0.6)]"
             >
-              Order on ezCater
-              <ExternalLink className="w-6 h-6" />
+              Order catering on ezCater
+              <ExternalLink aria-hidden="true" className="w-5 h-5 shrink-0" />
             </a>
             <a
               href={PHONE_NUMBER} {...analyticsLink('catering_primary_call')}
-              className="flex items-center gap-3 border-2 border-white/30 hover:border-white text-white font-display text-xl md:text-2xl px-6 py-4 md:px-10 md:py-5 uppercase tracking-wider transition-all hover:bg-white/5"
+              className="flex items-center justify-center gap-2 border-2 border-white/60 hover:border-white text-white font-display text-lg sm:text-xl lg:text-2xl px-3 sm:px-5 py-4 md:py-5 uppercase tracking-wide transition-all hover:bg-white/5"
             >
-              Call for Catering
-              <Phone className="w-6 h-6" />
+              <span>Call for catering at <span className="whitespace-nowrap">(734) 495-1115</span></span>
+              <Phone aria-hidden="true" className="w-5 h-5 shrink-0" />
             </a>
           </div>
         </div>
@@ -157,8 +158,12 @@ export default function Catering() {
           <p className="text-text-smoke">Portions depend on your menu and group size. Check the item details on ezCater, or call us with your guest count to discuss trays, portions, and options.</p>
           <h3 className="font-display text-2xl">How far ahead should I order? Is there a minimum?</h3>
           <p className="text-text-smoke">Check ezCater for the options available for your event date, or call Lavash to confirm lead time, minimum order, and availability before making plans.</p>
-          <h3 className="font-display text-2xl">Can I arrange pickup or delivery?</h3>
-          <p className="text-text-smoke">Enter your event address and date on ezCater to check available options. For pickup or other arrangements, call the restaurant. Pickup is at <a href="/location" className="text-white underline">46042 Michigan Ave in Canton</a>.</p>
+          <h3 className="font-display text-2xl">How do I arrange catering pickup?</h3>
+          <p className="text-text-smoke">Call <a href={PHONE_NUMBER} {...analyticsLink('catering_faq_call')} className="text-white underline">(734) 495-1115</a> or order pickup through <a href={EZCATER_URL} {...analyticsLink('catering_faq')} className="text-white underline">ezCater</a>. Pick up your order at <a href="/location" className="text-white underline">{ADDRESS}</a>.</p>
+          <h3 className="font-display text-2xl">Do you offer individually packaged catering lunches?</h3>
+          <p className="text-text-smoke">No. For an office lunch, <a href={PHONE_NUMBER} {...analyticsLink('catering_faq_call')} className="text-white underline">call us</a> to plan shared trays for your group.</p>
+          <h3 className="font-display text-2xl">Can I get catering delivered?</h3>
+          <p className="text-text-smoke">Enter your event address and date on <a href={EZCATER_URL} {...analyticsLink('catering_faq')} className="text-white underline">ezCater</a> to check delivery availability.</p>
         </div>
       </section>
 
@@ -193,6 +198,6 @@ export default function Catering() {
       </section>
 
 
-    </div>
+    </main>
   );
 }

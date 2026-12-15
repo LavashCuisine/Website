@@ -6,21 +6,21 @@ import VisitUs from './VisitUs';
 import GoogleReviews from './GoogleReviews';
 import OptimizedImage from './OptimizedImage';
 import HalalSeal from './HalalSeal';
-import { GOOGLE_MAPS_URL } from '../business';
+import { ADDRESS, GOOGLE_MAPS_URL, TOAST_URL } from '../business';
 
 export default function Home() {
   const { isOpen, label } = useStoreHours();
 
   return (
-    <div className="w-full">
-      <header className="relative w-full min-h-[520px] md:min-h-[640px] py-10 md:py-16 flex items-center justify-center overflow-hidden border-b border-border-hard">
+    <main className="w-full">
+      <header className="relative w-full min-h-[520px] md:min-h-[640px] py-8 md:py-10 flex items-center justify-center overflow-hidden border-b border-border-hard">
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/50 to-transparent z-10"></div>
           <div className="absolute inset-0 bg-black/40 z-10"></div>
           <OptimizedImage src="/hero-image.jpg" alt="" loading="eager" fetchPriority="high" sizes="100vw" className="w-full h-full object-cover object-center" />
         </div>
-        <div className="relative z-20 container mx-auto px-4 text-center flex flex-col items-center gap-5 md:gap-6">
-          <div className="flex flex-wrap items-center justify-center gap-4 md:gap-5 mb-2">
+        <div className="relative z-20 container mx-auto px-4 text-center flex flex-col items-center gap-4 md:gap-5">
+          <div className="flex flex-wrap items-center justify-center gap-3 md:gap-5">
             <div className="inline-flex max-w-full items-center gap-3 rounded-full border border-white/60 bg-[#101012] px-5 py-3 text-sm md:text-base font-bold uppercase tracking-wide text-white shadow-lg">
               <span aria-hidden="true" className={`w-3 h-3 rounded-full shrink-0 ${isOpen ? 'bg-green-400' : 'bg-zinc-300'}`} />
               <span>{isOpen ? `Kitchen Live • ${label}` : label}</span>
@@ -31,20 +31,21 @@ export default function Home() {
           <h1 className="font-display text-[clamp(2.75rem,10vw,5.5rem)] lg:text-[104px] leading-[0.95] uppercase text-white max-w-5xl">
             Halal Lebanese{' '}<br className="hidden sm:block" />food in Canton, MI
           </h1>
-          <p className="font-sub text-base md:text-2xl text-text-smoke uppercase tracking-wide md:tracking-widest max-w-2xl mt-2 md:mt-4">
-            Shawarma, falafel, bowls, and Lebanese street food at Lavash Lebanese Cuisine.
+          <p className="text-base md:text-lg text-white text-pretty max-w-2xl">
+            Lavash Lebanese Cuisine serves chicken shawarma, falafel and Lebanese favorites in Canton, Michigan. See the full menu on Toast for current prices and available pickup or delivery options.
           </p>
-          <div className="mt-4 md:mt-8 group">
+          <div className="mt-2 flex flex-col sm:flex-row items-center gap-2 sm:gap-6">
             <a
-              href="https://order.toasttab.com/online/lavash-lebanese-cuisine-46042-michigan-ave" {...analyticsLink('home_hero')}
+              href={TOAST_URL} {...analyticsLink('home_hero')}
               target="_blank"
               rel="noopener noreferrer"
-              className="relative overflow-hidden bg-primary text-white font-display text-2xl md:text-4xl px-8 py-4 md:px-12 md:py-6 uppercase tracking-wider hover:bg-white hover:text-primary transition-all duration-300 transform group-hover:scale-105 shadow-[0_0_40px_-10px_rgba(217,37,37,0.6)] inline-block"
+              className="group inline-flex items-center gap-4 bg-primary text-white font-display text-2xl md:text-4xl px-6 py-4 md:px-10 md:py-5 uppercase tracking-wider hover:bg-white hover:text-primary transition-all duration-300 hover:scale-105 shadow-[0_0_40px_-10px_rgba(217,37,37,0.6)]"
             >
-              <span className="relative z-10 flex items-center gap-4">
-                Order Now
-                <ArrowRight className="w-8 h-8 group-hover:translate-x-2 transition-transform" />
-              </span>
+              Order on Toast
+              <ArrowRight aria-hidden="true" className="w-8 h-8 group-hover:translate-x-2 transition-transform" />
+            </a>
+            <a href="/menu" className="inline-flex min-h-11 items-center font-bold text-white underline underline-offset-4 hover:text-brand-yellow">
+              Browse menu highlights
             </a>
           </div>
         </div>
@@ -69,14 +70,9 @@ export default function Home() {
         </div>
       </div>
 
-      <main className="max-w-[1600px] mx-auto w-full border-x border-border-hard min-h-screen grid grid-cols-1 lg:grid-cols-12">
+      <div className="max-w-[1600px] mx-auto w-full border-x border-border-hard min-h-screen grid grid-cols-1 lg:grid-cols-12">
         <section className="lg:col-span-8 min-w-0 lg:border-r border-border-hard p-6 md:p-10">
-          <div className="flex items-end justify-between mb-10 border-b border-border-hard pb-4">
-            <h2 className="font-display text-4xl sm:text-5xl md:text-7xl uppercase text-white leading-none">The Heavy<br/>Hitters</h2>
-            <a href="/menu" className="hidden md:flex items-center gap-2 text-primary font-bold hover:text-white transition-colors uppercase text-sm tracking-wider">
-              View Full Menu <ArrowRight className="w-4 h-4 -rotate-45" />
-            </a>
-          </div>
+          <h2 className="font-display text-4xl sm:text-5xl md:text-7xl uppercase text-white leading-none mb-10 border-b border-border-hard pb-4">The Heavy Hitters</h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="md:col-span-2 group">
@@ -103,15 +99,18 @@ export default function Home() {
 
             <div className="md:col-span-2 relative mt-4 overflow-hidden group border border-border-hard bg-surface-dark">
               <OptimizedImage loading="lazy" decoding="async" sizes="(min-width: 1600px) 960px, (min-width: 1024px) 66vw, 100vw" src="/new_lavash_tray.png" alt="Lavash Tray" className="absolute inset-0 w-full h-full object-[center_70%] md:object-center object-cover transition-transform duration-700 group-hover:scale-105" />
-              <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-black/95 via-black/70 to-transparent md:to-black/20 z-10"></div>
-              <div className="relative z-20 p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6 h-full min-h-[300px]">
-                <div className="text-center md:text-left mt-auto md:mt-0 max-w-xl">
-                  <h3 className="font-display text-4xl md:text-5xl uppercase text-white mb-2 group-hover:text-primary transition-colors">Feeding the Crew?</h3>
-                  <p className="font-sub text-white/90 text-lg uppercase tracking-wider">Get the Lavash Tray • 5 Sandwiches • Feeds 4-5 People</p>
+              <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/80 to-black/50 md:to-black/20 z-10"></div>
+              <div className="relative z-20 p-6 md:p-12 max-w-2xl">
+                <h3 className="font-display text-3xl md:text-5xl uppercase text-white text-balance mb-4">Planning lunch for the office or a family gathering?</h3>
+                <p className="text-white max-w-md">Explore shared trays and sandwiches for your group. Arrange catering pickup by phone or through ezCater.</p>
+                <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+                  <a href="/catering" className="bg-primary text-white hover:bg-white hover:text-primary font-display text-lg px-4 py-3 uppercase tracking-wider transition-colors text-center">
+                    View catering options
+                  </a>
+                  <a href="tel:+17344951115" {...analyticsLink('home_catering_faq')} className="inline-flex min-h-11 items-center font-bold text-white underline underline-offset-4 hover:text-brand-yellow">
+                    Call (734) 495-1115
+                  </a>
                 </div>
-                <a href="tel:+17344951115" {...analyticsLink('home_call')} className="bg-primary text-white hover:bg-white hover:text-primary font-display text-xl px-8 py-4 uppercase tracking-wider transition-colors min-w-fit text-center border-2 border-primary mt-auto md:mt-0">
-                  Call to Order
-                </a>
               </div>
             </div>
           </div>
@@ -139,7 +138,7 @@ export default function Home() {
                     <h3 className="font-display text-2xl uppercase text-white leading-none">Spicy Chicken<br/>Manoushi</h3>
                   </div>
                   <a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="inline-block text-sm text-text-smoke hover:text-white underline underline-offset-4 mb-4">Read our Google reviews</a>
-                  <a href="https://order.toasttab.com/online/lavash-lebanese-cuisine-46042-michigan-ave" {...analyticsLink('home_featured')} target="_blank" rel="noopener noreferrer" className="w-full border border-border-hard text-white font-bold py-3 uppercase text-sm hover:bg-white hover:text-black transition-colors flex items-center justify-center gap-2">
+                  <a href={TOAST_URL} {...analyticsLink('home_featured')} target="_blank" rel="noopener noreferrer" className="w-full border border-border-hard text-white font-bold py-3 uppercase text-sm hover:bg-white hover:text-black transition-colors flex items-center justify-center gap-2">
                     Order Now <ArrowRight className="w-4 h-4" />
                   </a>
                 </div>
@@ -153,7 +152,7 @@ export default function Home() {
                   <div className="flex justify-between items-start mb-2">
                     <h3 className="font-display text-2xl uppercase text-white leading-none">Hommous</h3>
                   </div>
-                  <a href="https://order.toasttab.com/online/lavash-lebanese-cuisine-46042-michigan-ave" {...analyticsLink('home_featured')} target="_blank" rel="noopener noreferrer" className="w-full border border-border-hard text-white font-bold py-3 uppercase text-sm hover:bg-white hover:text-black transition-colors flex items-center justify-center gap-2">
+                  <a href={TOAST_URL} {...analyticsLink('home_featured')} target="_blank" rel="noopener noreferrer" className="w-full border border-border-hard text-white font-bold py-3 uppercase text-sm hover:bg-white hover:text-black transition-colors flex items-center justify-center gap-2">
                     Order Now <ArrowRight className="w-4 h-4" />
                   </a>
                 </div>
@@ -163,20 +162,19 @@ export default function Home() {
             </div>
           </div>
         </aside>
-      </main>
+      </div>
 
       <section aria-labelledby="lavash-questions" className="border-t border-border-hard px-6 py-14 md:px-10 bg-surface-dark">
         <div className="max-w-4xl mx-auto space-y-6">
           <h2 id="lavash-questions" className="font-display text-3xl md:text-4xl uppercase">Planning your visit to Lavash</h2>
-          <p className="text-text-smoke">Lavash Lebanese Cuisine serves chicken shawarma, shish tawook, falafel, hommous, and Lebanese street food at 46042 Michigan Ave, Canton, MI 48188.</p>
           <h3 className="font-display text-2xl">Is Lavash Lebanese Cuisine halal?</h3>
           <p className="text-text-smoke">Yes. Lavash Lebanese Cuisine is a 100% halal restaurant in Canton, Michigan.</p>
           <h3 className="font-display text-2xl">How do I order pickup or delivery?</h3>
-          <p className="text-text-smoke">Browse our <a href="/menu" className="text-white underline">Lebanese menu</a>, then <a href="https://order.toasttab.com/online/lavash-lebanese-cuisine-46042-michigan-ave" {...analyticsLink('home_order_faq')} target="_blank" rel="noopener noreferrer" className="text-white underline">order through Toast</a> for current prices and available pickup or delivery options.</p>
+          <p className="text-text-smoke">Choose your items on <a href={TOAST_URL} {...analyticsLink('home_order_faq')} target="_blank" rel="noopener noreferrer" className="text-white underline">Lavash’s full Toast menu</a> to see current prices and pickup or delivery options.</p>
           <h3 className="font-display text-2xl">Does Lavash offer catering?</h3>
           <p className="text-text-smoke">Yes. We offer halal Lebanese catering for office lunches, family gatherings, and events. Visit our <a href="/catering" className="text-white underline">catering page</a> to order on ezCater, or call <a href="tel:+17344951115" {...analyticsLink('home_catering_faq')} className="text-white underline">(734) 495-1115</a> to discuss your group.</p>
-          <h3 className="font-display text-2xl">Where is Lavash, and when is it open?</h3>
-          <p className="text-text-smoke">Find us at 46042 Michigan Ave, Canton, MI 48188. We close at 9 PM every day; opening times vary by day. See our <a href="/location" className="text-white underline">weekly hours and directions</a> before your visit.</p>
+          <h3 className="font-display text-2xl">Where do I pick up my order?</h3>
+          <p className="text-text-smoke">Pick up at {ADDRESS}. We close at 9 PM every day. Check our <a href="/location" className="text-white underline">weekly hours and directions</a> for opening times and the route to Lavash.</p>
           <h3 className="font-display text-2xl">Where can I check ingredients or dietary requirements?</h3>
           <p className="text-text-smoke">Browse the <a href="/menu" className="text-white underline">menu descriptions</a> and call <a href="tel:+17344951115" {...analyticsLink('home_dietary_call')} className="text-white underline">(734) 495-1115</a> to discuss ingredients, allergies, or dietary requirements before ordering.</p>
         </div>
@@ -185,6 +183,6 @@ export default function Home() {
       <VisitUs />
 
 
-    </div>
+    </main>
   );
 }

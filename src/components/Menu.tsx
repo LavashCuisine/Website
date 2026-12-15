@@ -1,4 +1,5 @@
 import { analyticsLink } from '../analytics/ga4';
+import { ADDRESS, TOAST_URL } from '../business';
 import React, { useState, useEffect } from 'react';
 import { ArrowRight, Clock } from 'lucide-react';
 import useStoreHours from '../hooks/useStoreHours';
@@ -20,8 +21,6 @@ interface MenuCategory {
   subtitle: string;
   items: MenuItem[];
 }
-
-const ORDER_URL = 'https://order.toasttab.com/online/lavash-lebanese-cuisine-46042-michigan-ave';
 
 export const categories: MenuCategory[] = [
   {
@@ -187,7 +186,7 @@ export default function Menu() {
             <p className="text-text-smoke text-xs uppercase tracking-widest text-brand-yellow">Authentic Lebanese</p>
           </div>
 
-          <nav className="flex flex-col gap-2">
+          <nav aria-label="Menu categories" className="flex flex-col gap-2">
             {categories.map((cat) => {
               const isActive = activeCategory === cat.id;
               return (
@@ -200,7 +199,7 @@ export default function Menu() {
                     }`}
                 >
                   <span className={`font-display text-xl uppercase tracking-wide ${isActive ? 'text-white' : 'text-text-smoke hover:text-white'}`}>{cat.label}</span>
-                  <ArrowRight className={`w-4 h-4 transition-all ${isActive
+                  <ArrowRight aria-hidden="true" className={`w-4 h-4 transition-all ${isActive
                     ? 'text-brand-green opacity-100 translate-x-0'
                     : 'text-text-smoke opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0'
                     }`} />
@@ -224,19 +223,21 @@ export default function Menu() {
         </div>
 
         <div className="max-w-6xl mx-auto flex flex-col gap-10 md:gap-16 relative z-10 pb-20">
-          <header><h1 className="font-display text-4xl sm:text-5xl uppercase">Halal Lebanese Menu in Canton, MI</h1><p className="text-text-smoke mt-4">Shawarma, bowls, falafel, starters, and desserts from Lavash Lebanese Cuisine. View current prices and availability on Toast.</p></header>
-
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 justify-between bg-surface-dark border border-border-hard rounded-lg p-5">
-            <p className="text-white font-sub text-lg uppercase tracking-wide">View full menu & order online</p>
-            <a
-              href={ORDER_URL} {...analyticsLink('menu_hero')}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 bg-primary hover:bg-red-600 text-white px-6 py-3 rounded-lg font-bold uppercase tracking-wide text-sm transition-colors shrink-0"
-            >
-              Order Now <ArrowRight className="w-4 h-4" />
-            </a>
-          </div>
+          <header>
+            <h1 className="font-display text-4xl sm:text-5xl uppercase">Menu highlights</h1>
+            <p className="text-text-smoke mt-4 max-w-3xl">Explore chicken shawarma, falafel, bowls and starters from Lavash Lebanese Cuisine in Canton, Michigan. Open the full menu on Toast to choose your items and check pickup or delivery options.</p>
+            <div className="mt-6 flex flex-col sm:flex-row items-start sm:items-center gap-4 justify-between bg-surface-dark border border-border-hard rounded-lg p-4 md:p-5">
+              <a
+                href={TOAST_URL} {...analyticsLink('menu_hero')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 bg-primary hover:bg-red-700 text-white px-4 py-3 rounded-lg font-bold uppercase tracking-wide text-sm transition-colors sm:shrink-0"
+              >
+                Open full Toast menu <ArrowRight aria-hidden="true" className="w-4 h-4 shrink-0" />
+              </a>
+              <p className="text-text-smoke text-sm sm:text-right">Pickup at <a href="/location" className="text-white underline underline-offset-4">{ADDRESS}</a></p>
+            </div>
+          </header>
 
           <nav aria-label="Menu categories" className="lg:hidden flex gap-2 overflow-x-auto pb-2 -mt-4">
             {categories.map(cat => <a key={cat.id} href={`#${cat.id}`} className={`shrink-0 min-h-11 flex items-center px-4 rounded-full border text-sm font-bold ${activeCategory === cat.id ? 'border-brand-green text-white bg-brand-green/20' : 'border-border-hard text-text-smoke'}`}>{cat.label}</a>)}
@@ -247,7 +248,7 @@ export default function Menu() {
               <section id={cat.id} className="scroll-mt-4">
                 <div className="flex flex-col sm:flex-row sm:items-baseline gap-2 justify-between mb-6 md:mb-8 border-b border-border-hard pb-4">
                   <h2 className="text-white font-display text-4xl sm:text-5xl uppercase tracking-tight">{cat.label}</h2>
-                  <span className="text-brand-green font-mono text-sm uppercase tracking-wider">{cat.subtitle}</span>
+                  <span className="text-green-400 font-mono text-sm uppercase tracking-wider">{cat.subtitle}</span>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
@@ -279,17 +280,22 @@ export default function Menu() {
                           </span>
                         )}
                         <h3 className="text-white font-display text-2xl uppercase leading-none">{item.name}</h3>
-                        <p className="text-text-smoke text-sm leading-relaxed line-clamp-2">{item.desc}</p>
-                        <div className="mt-auto pt-2 flex justify-between items-center">
-                          <div className="flex gap-2">
+                        <p className="text-text-smoke text-sm leading-relaxed">{item.desc}</p>
+                        {item.tags.length > 0 && (
+                          <div className="flex flex-wrap gap-2">
                             {item.tags.map(tag => (
                               <span key={tag} className="text-xs border border-border-hard text-text-smoke px-1.5 py-0.5 rounded">{tag}</span>
                             ))}
                           </div>
-                          <a href={ORDER_URL} {...analyticsLink('menu_item')} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center w-11 h-11 rounded-lg bg-[#27272A] hover:bg-primary text-white transition-colors group/btn">
-                            <ArrowRight className="w-5 h-5 group-hover/btn:scale-110 transition-transform" />
-                          </a>
-                        </div>
+                        )}
+                        <a
+                          href={TOAST_URL} {...analyticsLink('menu_item')} target="_blank" rel="noopener noreferrer"
+                          aria-label={`Open full Toast menu — ${item.name} (opens in a new tab)`}
+                          className="mt-auto flex items-center justify-between gap-2 min-h-11 px-3 py-2 rounded-lg bg-[#27272A] hover:bg-primary text-white text-sm font-bold transition-colors group/btn"
+                        >
+                          Open full Toast menu
+                          <ArrowRight aria-hidden="true" className="w-5 h-5 shrink-0 group-hover/btn:scale-110 transition-transform" />
+                        </a>
                       </div>
                     </div>
                   ))}
@@ -297,21 +303,18 @@ export default function Menu() {
               </section>
 
               {catIndex === 1 && (
-                <section className="relative w-full rounded-xl overflow-hidden group cursor-pointer border-2 border-transparent hover:border-primary transition-all">
-                  <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-transparent z-10"></div>
+                <section className="relative w-full rounded-xl overflow-hidden border-2 border-transparent hover:border-primary transition-all">
+                  <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/80 to-black/40 z-10"></div>
                   <OptimizedImage src="/new_lavash_tray.png" sizes="(min-width: 1024px) 75vw, 100vw" alt="Lavash Tray" className="absolute inset-0 w-full h-full object-cover" />
-                  <div className="relative z-20 p-8 md:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                  <div className="relative z-20 p-5 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                     <div className="max-w-xl">
-                      <span className="bg-primary text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wider mb-3 inline-block">Catering</span>
-                      <h2 className="text-white font-display text-4xl md:text-5xl uppercase leading-[0.9] mb-2">Feeding the crew?<br /><span className="text-primary">Get the Lavash Tray.</span></h2>
-                      <p className="text-text-smoke text-lg">Call us to plan your catering order and confirm portions, options, and pricing.</p>
+                      <h2 className="text-white font-display text-4xl md:text-5xl uppercase leading-none mb-3">Group orders</h2>
+                      <p className="text-white text-lg">Planning a group meal? Browse our catering options for office lunches and family gatherings.</p>
                     </div>
-                    <div className="flex flex-col items-end">
-                      <a href="/catering" className="flex items-center gap-2 bg-white text-black hover:bg-zinc-200 px-6 py-3 rounded-lg font-bold uppercase tracking-wide transition-colors">
-                        View Catering
-                        <ArrowRight className="w-5 h-5" />
-                      </a>
-                    </div>
+                    <a href="/catering" className="flex items-center gap-2 md:shrink-0 bg-white text-black hover:bg-zinc-200 px-4 py-3 rounded-lg text-sm font-bold uppercase tracking-wide transition-colors">
+                      View catering options
+                      <ArrowRight aria-hidden="true" className="w-5 h-5 shrink-0" />
+                    </a>
                   </div>
                 </section>
               )}
@@ -321,12 +324,12 @@ export default function Menu() {
           <div className="flex flex-col items-center gap-4 py-8 border-t border-border-hard">
             <p className="text-text-smoke text-center text-lg">Ready to order? View our full menu with pricing on Toast.</p>
             <a
-              href={ORDER_URL} {...analyticsLink('menu_order')}
+              href={TOAST_URL} {...analyticsLink('menu_order')}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 bg-primary hover:bg-red-600 text-white px-10 py-4 rounded-lg font-display text-2xl uppercase tracking-wide transition-colors"
+              className="flex items-center gap-3 bg-primary hover:bg-red-700 text-white px-5 py-4 rounded-lg font-display text-xl sm:text-2xl uppercase tracking-wide transition-colors"
             >
-              View Full Menu & Order <ArrowRight className="w-6 h-6" />
+              Open full Toast menu <ArrowRight aria-hidden="true" className="w-6 h-6 shrink-0" />
             </a>
           </div>
 

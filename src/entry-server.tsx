@@ -6,9 +6,9 @@ import { categories } from './components/Menu';
 import { LEGAL_DRAFT } from './legal';
 
 export const pages = [
-  { path: '/', title: 'Halal Lebanese Restaurant in Canton, MI | Lavash', description: 'Visit Lavash Lebanese Cuisine in Canton, MI for 100% Certified Halal shawarma, falafel, bowls, and Lebanese food. Open until 9 PM every day.' },
-  { path: '/menu', title: 'Halal Lebanese Menu | Shawarma & Bowls | Lavash Canton', description: 'Explore Lavash’s Lebanese menu: chicken shawarma, shish tawook bowls, falafel, hommous, and more. See current prices and order online through Toast.' },
-  { path: '/catering', title: 'Halal Lebanese Catering in Canton, MI | Lavash', description: 'Halal Lebanese catering in Canton, MI for office lunches, parties, and gatherings. Order on ezCater or call Lavash at (734) 495-1115.' },
+  { path: '/', title: 'Halal Lebanese Restaurant in Canton, MI | Lavash', description: 'Visit Lavash Lebanese Cuisine at 46042 Michigan Ave in Canton, MI for halal chicken shawarma and falafel. Check pickup and delivery options on Toast.' },
+  { path: '/menu', title: 'Halal Lebanese Menu Highlights in Canton, MI | Lavash', description: 'Browse shawarma, falafel, bowls and starters at Lavash Lebanese Cuisine in Canton, MI. See the full menu, prices and pickup or delivery options on Toast.' },
+  { path: '/catering', title: 'Halal Lebanese Catering in Canton, MI | Lavash', description: 'Plan an office lunch or family gathering with shared trays from Lavash in Canton, MI. Arrange catering pickup on ezCater or call (734) 495-1115.' },
   { path: '/location', title: 'Location & Hours | Lavash Lebanese Cuisine | Canton, MI', description: 'Find Lavash at 46042 Michigan Ave, Canton, MI 48188. See weekly hours, get directions, or call (734) 495-1115. Open until 9 PM every day.' },
   { path: '/privacy', title: 'Privacy Policy | Lavash Lebanese Cuisine', description: 'How Lavash Lebanese Cuisine handles website information, ordering services, maps, and privacy questions.', noindex: LEGAL_DRAFT },
   { path: '/terms', title: 'Website Terms | Lavash Lebanese Cuisine', description: 'Information about using the Lavash Lebanese Cuisine website, external ordering, menu information, and contacting the restaurant.', noindex: LEGAL_DRAFT },
