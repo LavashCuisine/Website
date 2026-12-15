@@ -41,7 +41,7 @@ export default function Home() {
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-4 bg-primary text-white font-display text-2xl md:text-4xl px-6 py-4 md:px-10 md:py-5 uppercase tracking-wider hover:bg-white hover:text-primary transition-all duration-300 hover:scale-105 shadow-[0_0_40px_-10px_rgba(217,37,37,0.6)]"
             >
-              Order on Toast
+              Order Now
               <ArrowRight aria-hidden="true" className="w-8 h-8 group-hover:translate-x-2 transition-transform" />
             </a>
             <a href="/menu" className="inline-flex min-h-11 items-center font-bold text-white underline underline-offset-4 hover:text-brand-yellow">
