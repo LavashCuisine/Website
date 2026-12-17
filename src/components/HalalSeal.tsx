@@ -3,7 +3,7 @@ export default function HalalSeal() {
     <svg
       viewBox="0 0 120 120"
       role="img"
-      aria-label="100% Certified Halal"
+      aria-label="Lavash in Canton, 100% halal"
       className="w-24 h-24 md:w-28 md:h-28 shrink-0 drop-shadow-xl"
     >
       <defs>
@@ -16,7 +16,7 @@ export default function HalalSeal() {
       <circle cx="60" cy="60" r="31" fill="none" stroke="#e5cc91" strokeWidth="0.6" opacity="0.45" />
       <g fill="#e5cc91" className="font-sub" fontSize="10" fontWeight="700" letterSpacing="2.6">
         <text>
-          <textPath href="#halal-seal-top" startOffset="50%" textAnchor="middle">CERTIFIED</textPath>
+          <textPath href="#halal-seal-top" startOffset="50%" textAnchor="middle">CANTON</textPath>
         </text>
         <text>
           <textPath href="#halal-seal-bottom" startOffset="50%" textAnchor="middle">LAVASH</textPath>

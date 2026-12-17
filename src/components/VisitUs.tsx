@@ -27,6 +27,11 @@ export default function VisitUs({ standalone = false }: { standalone?: boolean }
                 <address className="not-italic text-text-smoke text-lg">{ADDRESS}</address>
                 <a href="tel:+17344951115" {...analyticsLink('location_call')} className={linkClass}>(734) 495-1115</a>
                 <div><a href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-primary text-white font-bold px-6 py-3 rounded-lg hover:bg-red-700 transition-colors">Get directions <ArrowUpRight aria-hidden="true" className="w-4 h-4" /></a></div>
+                {standalone && (
+                  <p className="text-text-smoke">
+                    Browse our <a href="/menu" className="text-white underline">restaurant menu</a> or see <a href="/catering#catering-pickup" className="text-white underline">catering pickup details</a>.
+                  </p>
+                )}
               </div>
               <div className="space-y-4 border-t border-border-hard pt-8">
                 <h3 className="font-display text-3xl uppercase text-white flex items-center gap-3"><Clock aria-hidden="true" className="text-primary shrink-0" /> Hours</h3>

@@ -7,9 +7,9 @@ import { LEGAL_DRAFT } from './legal';
 
 export const pages = [
   { path: '/', title: 'Halal Lebanese Restaurant in Canton, MI | Lavash', description: 'Visit Lavash Lebanese Cuisine at 46042 Michigan Ave in Canton, MI for halal chicken shawarma and falafel. Check pickup and delivery options on Toast.' },
-  { path: '/menu', title: 'Halal Lebanese Menu Highlights in Canton, MI | Lavash', description: 'Browse shawarma, falafel, bowls and starters at Lavash Lebanese Cuisine in Canton, MI. See the full menu, prices and pickup or delivery options on Toast.' },
-  { path: '/catering', title: 'Halal Lebanese Catering in Canton, MI | Lavash', description: 'Plan an office lunch or family gathering with shared trays from Lavash in Canton, MI. Arrange catering pickup on ezCater or call (734) 495-1115.' },
-  { path: '/location', title: 'Location & Hours | Lavash Lebanese Cuisine | Canton, MI', description: 'Find Lavash at 46042 Michigan Ave, Canton, MI 48188. See weekly hours, get directions, or call (734) 495-1115. Open until 9 PM every day.' },
+  { path: '/menu', title: 'Halal Shawarma & Falafel in Canton, MI | Lavash Menu', description: 'Explore chicken shawarma wraps, bowls and falafel at Lavash Lebanese Cuisine in Canton, MI. Check prices, order pickup or see delivery options on Toast.' },
+  { path: '/catering', title: 'Halal Lebanese Catering in Canton, MI | Lavash', description: 'Share Lebanese trays at an office lunch or family gathering in Canton, MI. Call (734) 495-1115 to plan portions or check pickup and delivery on ezCater.' },
+  { path: '/location', title: 'Location & Hours | Lavash Lebanese Cuisine | Canton, MI', description: 'Find Lavash Lebanese Cuisine at 46042 Michigan Ave in Canton, MI. Get directions, check hours and plan pickup for a restaurant or catering order.' },
   { path: '/privacy', title: 'Privacy Policy | Lavash Lebanese Cuisine', description: 'How Lavash Lebanese Cuisine handles website information, ordering services, maps, and privacy questions.', noindex: LEGAL_DRAFT },
   { path: '/terms', title: 'Website Terms | Lavash Lebanese Cuisine', description: 'Information about using the Lavash Lebanese Cuisine website, external ordering, menu information, and contacting the restaurant.', noindex: LEGAL_DRAFT },
   { path: '/404', title: 'Page Not Found | Lavash Lebanese Cuisine', description: 'Return to Lavash Lebanese Cuisine to browse our menu, catering, location, and hours.', noindex: true },
@@ -19,7 +19,7 @@ const time = (hour: number) => `${Math.floor(hour).toString().padStart(2, '0')}:
 export const restaurantData = {
   '@type': 'Restaurant', '@id': 'https://lavashmi.com/#restaurant', name: 'Lavash Lebanese Cuisine',
   url: 'https://lavashmi.com/', telephone: '+1-734-495-1115',
-  description: '100% Certified Halal Lebanese restaurant in Canton, Michigan serving shawarma, bowls, falafel, and catering.',
+  description: '100% halal Lebanese restaurant in Canton, Michigan serving shawarma, bowls, falafel, and catering.',
   image: ['https://lavashmi.com/new_lavash_tray.png', 'https://lavashmi.com/chicken-shawarma-bowl.png'],
   address: { '@type': 'PostalAddress', streetAddress: '46042 Michigan Ave', addressLocality: 'Canton', addressRegion: 'MI', postalCode: '48188', addressCountry: 'US' },
   geo: { '@type': 'GeoCoordinates', latitude: 42.2715048, longitude: -83.4910604 },

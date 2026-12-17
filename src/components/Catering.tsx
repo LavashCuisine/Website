@@ -31,9 +31,21 @@ const categories = [
 ];
 
 const steps = [
-  { number: '01', title: 'Browse the Menu', description: 'Browse our catering menu and current pricing on ezCater.' },
-  { number: '02', title: 'Place Your Order', description: 'Place your catering order on ezCater or call (734) 495-1115 to discuss your event.' },
-  { number: '03', title: 'We Prep It Fresh', description: 'Everything is made fresh for your event. No shortcuts, no compromises.' },
+  {
+    number: '01',
+    title: 'Choose your dishes',
+    description: 'For an office lunch, try chicken shawarma sandwiches with fattoush. For a family gathering, pair shish tawook with rice and hummus.',
+  },
+  {
+    number: '02',
+    title: 'Plan portions',
+    description: 'Tell us how many people you’re feeding and what else you’re serving. We can help you decide how much to order.',
+  },
+  {
+    number: '03',
+    title: 'Pickup or delivery',
+    description: <>Call Lavash or order on ezCater for <a href="#catering-pickup" className="text-white underline">pickup in Canton</a>. Enter your event date and address on ezCater to check delivery availability.</>,
+  },
 ];
 
 const useCases = [
@@ -64,7 +76,7 @@ export default function Catering() {
             Lebanese catering{' '}<br className="hidden sm:block" />in Canton, Michigan
           </h1>
           <p className="text-base md:text-lg text-white text-pretty max-w-2xl mt-2">
-            Plan an office lunch or family gathering with shared trays, sandwiches and sides. Call Lavash to discuss portions for your group, or browse the catering menu on ezCater.
+            Choose shared trays for an office lunch or family gathering. When you call, tell us your date, group size and whether you prefer pickup or delivery.
           </p>
           <div className="mt-3 flex flex-col md:flex-row items-stretch justify-center gap-4 max-w-full">
             <a
@@ -89,8 +101,8 @@ export default function Catering() {
       <section className="border-b border-border-hard">
         <div className="max-w-[1200px] mx-auto px-4 md:px-8 py-12 md:py-28">
           <div className="text-center mb-16">
-            <h2 className="font-display text-4xl sm:text-5xl md:text-7xl uppercase text-white leading-none">What We Offer</h2>
-            <p className="font-sub text-lg text-text-smoke uppercase tracking-widest mt-4">Something for every event, every appetite</p>
+            <h2 className="font-display text-4xl sm:text-5xl md:text-7xl uppercase text-white leading-none">Catering menu highlights</h2>
+            <p className="font-sub text-lg text-text-smoke uppercase tracking-widest mt-4">Trays, sandwiches and sides to share</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {categories.map((cat) => (
@@ -113,7 +125,7 @@ export default function Catering() {
       <section className="border-b border-border-hard bg-surface-dark">
         <div className="max-w-[1200px] mx-auto px-4 md:px-8 py-12 md:py-28">
           <div className="text-center mb-16">
-            <h2 className="font-display text-4xl sm:text-5xl md:text-7xl uppercase text-white leading-none">How It Works</h2>
+            <h2 className="font-display text-4xl sm:text-5xl md:text-7xl uppercase text-white leading-none">Plan your group meal</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
             {steps.map((step) => (
@@ -155,10 +167,10 @@ export default function Catering() {
           <h3 className="font-display text-2xl">Where can I see catering prices and place an order?</h3>
           <p className="text-text-smoke">Browse our <a href={EZCATER_URL} {...analyticsLink('catering_faq')} className="text-white underline">catering menu and current prices on ezCater</a>. For a custom menu or questions about your event, call <a href={PHONE_NUMBER} {...analyticsLink('catering_faq_call')} className="text-white underline">(734) 495-1115</a>.</p>
           <h3 className="font-display text-2xl">How much food should I order?</h3>
-          <p className="text-text-smoke">Portions depend on your menu and group size. Check the item details on ezCater, or call us with your guest count to discuss trays, portions, and options.</p>
+          <p className="text-text-smoke">Portions depend on your menu and group size. Check the item details on ezCater or ask us about quantities for each main and side.</p>
           <h3 className="font-display text-2xl">How far ahead should I order? Is there a minimum?</h3>
           <p className="text-text-smoke">Check ezCater for the options available for your event date, or call Lavash to confirm lead time, minimum order, and availability before making plans.</p>
-          <h3 className="font-display text-2xl">How do I arrange catering pickup?</h3>
+          <h3 id="catering-pickup" className="scroll-mt-4 font-display text-2xl">How do I arrange catering pickup?</h3>
           <p className="text-text-smoke">Call <a href={PHONE_NUMBER} {...analyticsLink('catering_faq_call')} className="text-white underline">(734) 495-1115</a> or order pickup through <a href={EZCATER_URL} {...analyticsLink('catering_faq')} className="text-white underline">ezCater</a>. Pick up your order at <a href="/location" className="text-white underline">{ADDRESS}</a>.</p>
           <h3 className="font-display text-2xl">Do you offer individually packaged catering lunches?</h3>
           <p className="text-text-smoke">No. For an office lunch, <a href={PHONE_NUMBER} {...analyticsLink('catering_faq_call')} className="text-white underline">call us</a> to plan shared trays for your group.</p>
@@ -176,7 +188,7 @@ export default function Catering() {
             Ready to Feed<br />the Crowd?
           </h2>
           <p className="font-sub text-lg text-white/80 uppercase tracking-widest max-w-xl">
-            Order on ezCater or call (734) 495-1115 for custom menus and large event pricing.
+            Order on ezCater or call (734) 495-1115 for help choosing dishes and portions.
           </p>
           <div className="mt-6 flex flex-col sm:flex-row items-center gap-4">
             <a

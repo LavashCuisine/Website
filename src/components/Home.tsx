@@ -170,7 +170,7 @@ export default function Home() {
           <h3 className="font-display text-2xl">Is Lavash Lebanese Cuisine halal?</h3>
           <p className="text-text-smoke">Yes. Lavash Lebanese Cuisine is a 100% halal restaurant in Canton, Michigan.</p>
           <h3 className="font-display text-2xl">How do I order pickup or delivery?</h3>
-          <p className="text-text-smoke">Choose your items on <a href={TOAST_URL} {...analyticsLink('home_order_faq')} target="_blank" rel="noopener noreferrer" className="text-white underline">Lavash’s full Toast menu</a> to see current prices and pickup or delivery options.</p>
+          <p className="text-text-smoke">Browse our <a href="/menu#wraps-sandwiches" className="text-white underline">chicken shawarma wrap</a> and <a href="/menu#platters" className="text-white underline">shawarma bowls</a>. Choose pickup or check delivery options on <a href={TOAST_URL} {...analyticsLink('home_order_faq')} target="_blank" rel="noopener noreferrer" className="text-white underline">Lavash’s full Toast menu</a>.</p>
           <h3 className="font-display text-2xl">Does Lavash offer catering?</h3>
           <p className="text-text-smoke">Yes. We offer halal Lebanese catering for office lunches, family gatherings, and events. Visit our <a href="/catering" className="text-white underline">catering page</a> to order on ezCater, or call <a href="tel:+17344951115" {...analyticsLink('home_catering_faq')} className="text-white underline">(734) 495-1115</a> to discuss your group.</p>
           <h3 className="font-display text-2xl">Where do I pick up my order?</h3>

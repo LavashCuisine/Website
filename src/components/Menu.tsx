@@ -225,7 +225,7 @@ export default function Menu() {
         <div className="max-w-6xl mx-auto flex flex-col gap-10 md:gap-16 relative z-10 pb-20">
           <header>
             <h1 className="font-display text-4xl sm:text-5xl uppercase">Menu highlights</h1>
-            <p className="text-text-smoke mt-4 max-w-3xl">Explore chicken shawarma, falafel, bowls and starters from Lavash Lebanese Cuisine in Canton, Michigan. Open the full menu on Toast to choose your items and check pickup or delivery options.</p>
+            <p className="text-text-smoke mt-4 max-w-3xl">Try chicken shawarma in a saj wrap or a bowl. You’ll also find falafel, starters and desserts. See the full menu on Toast for prices, pickup in Canton and delivery options.</p>
             <div className="mt-6 flex flex-col sm:flex-row items-start sm:items-center gap-4 justify-between bg-surface-dark border border-border-hard rounded-lg p-4 md:p-5">
               <a
                 href={TOAST_URL} {...analyticsLink('menu_hero')}
@@ -309,7 +309,7 @@ export default function Menu() {
                   <div className="relative z-20 p-5 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                     <div className="max-w-xl">
                       <h2 className="text-white font-display text-4xl md:text-5xl uppercase leading-none mb-3">Group orders</h2>
-                      <p className="text-white text-lg">Planning a group meal? Browse our catering options for office lunches and family gatherings.</p>
+                      <p className="text-white text-lg">Planning an office lunch or family gathering? Choose shared trays and arrange catering pickup by phone or on ezCater.</p>
                     </div>
                     <a href="/catering" className="flex items-center gap-2 md:shrink-0 bg-white text-black hover:bg-zinc-200 px-4 py-3 rounded-lg text-sm font-bold uppercase tracking-wide transition-colors">
                       View catering options
