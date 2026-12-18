@@ -173,7 +173,7 @@ export default function Catering() {
           <h3 id="catering-pickup" className="scroll-mt-4 font-display text-2xl">How do I arrange catering pickup?</h3>
           <p className="text-text-smoke">Call <a href={PHONE_NUMBER} {...analyticsLink('catering_faq_call')} className="text-white underline">(734) 495-1115</a> or order pickup through <a href={EZCATER_URL} {...analyticsLink('catering_faq')} className="text-white underline">ezCater</a>. Pick up your order at <a href="/location" className="text-white underline">{ADDRESS}</a>.</p>
           <h3 className="font-display text-2xl">Do you offer individually packaged catering lunches?</h3>
-          <p className="text-text-smoke">No. For an office lunch, <a href={PHONE_NUMBER} {...analyticsLink('catering_faq_call')} className="text-white underline">call us</a> to plan shared trays for your group.</p>
+          <p className="text-text-smoke">Yes! We offer individually packaged lunches for corporate meetings, employee events and group gatherings. Each lunch can include a wrapped sandwich, an individual side and utensils. Additional packaging and labor charges apply. <a href={PHONE_NUMBER} {...analyticsLink('catering_faq_call')} className="text-white underline">Contact us</a> for availability and pricing.</p>
           <h3 className="font-display text-2xl">Can I get catering delivered?</h3>
           <p className="text-text-smoke">Enter your event address and date on <a href={EZCATER_URL} {...analyticsLink('catering_faq')} className="text-white underline">ezCater</a> to check delivery availability.</p>
         </div>
